@@ -272,7 +272,7 @@ export default function Home() {
       {showPickAgain && (
         <button
           type="button"
-          onClick={handlePickAgain}
+            onClick={handlePickAgain}
           aria-label="Pick again"
           className="fixed inset-0 z-10 cursor-pointer"
         />
@@ -290,6 +290,7 @@ export default function Home() {
               }}>
                 {totalMoney.toLocaleString('vi-VN')}
               </div>
+              <div className="text-xs text-gray-800 font-semibold">đ</div>
             </div>
 
             {/* Attempt count */}
@@ -311,6 +312,7 @@ export default function Home() {
               }}>
                 {attemptCount > 0 ? (totalMoney / attemptCount).toLocaleString('vi-VN', { maximumFractionDigits: 0 }) : '0'}
               </div>
+              <div className="text-xs text-gray-800 font-semibold">đ</div>
             </div>
           </div>
 
@@ -322,6 +324,9 @@ export default function Home() {
                 {winHistory.slice(0, 3).map((win, i) => (
                   <div key={i} className="text-gray-900 flex justify-between">
                     <span>{win.message}</span>
+                    <span className="font-bold text-yellow-600 ml-2">
+                      {win.amount.toLocaleString('vi-VN')} đ
+                    </span>
                   </div>
                 ))}
               </div>
